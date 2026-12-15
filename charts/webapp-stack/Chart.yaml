@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp-stack
+description: Multi-tier FastAPI + MySQL (write/read StatefulSets with GTID replication) Guestbook on Kubernetes
+type: application
+version: 0.2.0
+appVersion: "task5"

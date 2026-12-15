@@ -1,0 +1,78 @@
+# Default values for webapp-stack.
+# Override local dev secrets via `--set` or a gitignored `-f values.local.yaml`.
+
+app:
+  name: webapp-api
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task5
+    pullPolicy: IfNotPresent
+  readinessPath: /ready
+  pdb:
+    minAvailable: 1
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8000
+  config:
+    title: "hello in MLOPS MENA COMMUNITY"
+    env: "dev"
+    mysqlPort: "3306"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+mysql:
+  nodeSelector:
+    kubernetes.io/hostname: minikube
+  image:
+    repository: webapp-mysql
+    tag: task3
+    pullPolicy: IfNotPresent
+  auth:
+    rootPassword: "rootpass123"
+    database: "webapp"
+    user: "webapp"
+    password: "webapp123"
+    replicationUser: "repl"
+    replicationPassword: "repl123"
+  write:
+    name: mysql-write
+    replicaCount: 1
+    port: 3306
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+  read:
+    name: mysql-read
+    replicaCount: 2
+    port: 3306
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+
+storage:
+  storageClassName: "standard"
+  size: 2Gi
+
+ingress:
+  enabled: true
+  name: webapp-ingress
+  className: nginx
+
+networkPolicy:
+  enabled: true
+  name: mysql-allow-app

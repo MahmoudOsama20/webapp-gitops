@@ -1,0 +1,11 @@
+WebApp Stack ({{ .Release.Name }}) installed in namespace {{ .Release.Namespace }}.
+
+1. Watch Pods become Ready:
+   kubectl get pods -n {{ .Release.Namespace }} -w
+
+2. Check MySQL replication status on the first read replica:
+   kubectl exec -n {{ .Release.Namespace }} statefulset/{{ .Values.mysql.read.name }} -- sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "SHOW REPLICA STATUS\G"'
+
+3. Access the Guestbook through the NGINX Ingress (run as cluster admin context):
+   kubectl --context minikube port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80
+   Open http://localhost:8080
